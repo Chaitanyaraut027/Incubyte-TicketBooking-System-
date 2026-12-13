@@ -50,9 +50,10 @@ Frontend runs on `http://localhost:5173`.
 
 ## My AI Usage
 
-- **AI Tools Used:** Antigravity (powered by Gemini).
+- **AI Tools Used:** Antigravity (powered by Gemini) and ChatGPT.
 - **How AI Was Used:**
-  - Designed the modular backend architecture (routes, controllers, services, repositories, validators, middleware) and Prisma PostgreSQL schema.
+  - **ChatGPT:** Used for initial research, architectural brainstorming, and prompt refinement.
+  - **Antigravity (Gemini):** Designed the modular backend architecture (routes, controllers, services, repositories, validators, middleware) and Prisma PostgreSQL schema.
   - Followed a strict Red → Green → Refactor TDD workflow for both backend (Jest) and frontend (Vitest + React Testing Library), writing failing tests first before implementing features.
   - Built the React + Tailwind CSS frontend following Nielsen's 10 usability heuristics and WCAG accessibility practices.
 - **Verification & Review:**
