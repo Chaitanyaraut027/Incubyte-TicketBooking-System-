@@ -40,7 +40,13 @@ Frontend runs on `http://localhost:5173`.
 
 ## Screenshots
 
-- Add screenshots of the running application (Event Discovery, Event Details & Booking, My Bookings, Admin Dashboard) to `docs/screenshots/`.
+| Event Discovery | Event Details & Booking |
+| :---: | :---: |
+| ![Event Discovery](docs/screenshots/event-discovery.png) | ![Event Details & Booking](docs/screenshots/event-details.png) |
+
+| My Bookings | Admin Dashboard |
+| :---: | :---: |
+| ![My Bookings](docs/screenshots/my-bookings.png) | ![Admin Dashboard](docs/screenshots/admin-dashboard.png) |
 
 ## My AI Usage
 
