@@ -1,23 +1,56 @@
-# Event Ticket Booking System
+# EventPass — Event Ticket Booking System
 
-A full-stack Event Ticket Booking System built for the Incubyte TDD Assessment.
+A full-stack Event Ticket Booking System built for the **Incubyte TDD Assessment**.
 
 ## Tech Stack
+
 - **Backend:** Node.js, Express.js (ES Modules), PostgreSQL, Prisma ORM, JWT, bcrypt, Zod, Jest, Supertest
+- **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Zod, Lucide Icons, Vitest, React Testing Library
 
-## Getting Started
+## Local Setup
 
-See [backend/README.md](backend/README.md) for detailed backend setup, database migrations, API documentation, and test instructions.
+### 1. Backend Setup
+```bash
+cd backend
+npm install
+cp .env.example .env
+# Update DATABASE_URL and JWT_SECRET in backend/.env
+npx prisma migrate dev --name init
+npm run dev
+```
+Backend runs on `http://localhost:5000`. See [backend/README.md](backend/README.md) for full API documentation.
+
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+Frontend runs on `http://localhost:5173`.
+
+## Test Report
+
+- **Backend (`cd backend && npm test`):**
+  - Test Suites: **4 passed, 4 total** (`auth.service.test.js`, `auth.middleware.test.js`, `event.service.test.js`, `booking.service.test.js`)
+  - Tests: **31 passed, 31 total**
+- **Frontend (`cd frontend && npm test`):**
+  - Test Files: **5 passed, 5 total** (`auth.test.jsx`, `events.test.jsx`, `booking.test.jsx`, `myBookings.test.jsx`, `admin.test.jsx`)
+  - Tests: **9 passed, 9 total**
+
+## Screenshots
+
+- Add screenshots of the running application (Event Discovery, Event Details & Booking, My Bookings, Admin Dashboard) to `docs/screenshots/`.
 
 ## My AI Usage
 
 - **AI Tools Used:** Antigravity (powered by Gemini).
 - **How AI Was Used:**
   - Designed the modular backend architecture (routes, controllers, services, repositories, validators, middleware) and Prisma PostgreSQL schema.
-  - Followed a strict Red → Green → Refactor TDD workflow, writing failing Jest unit tests first for authentication, middleware, event management, ticket booking, concurrency-safe seat updates, cancellation, and seat management before implementing the minimum code to pass.
-  - Configured centralized Zod validation and error handling.
+  - Followed a strict Red → Green → Refactor TDD workflow for both backend (Jest) and frontend (Vitest + React Testing Library), writing failing tests first before implementing features.
+  - Built the React + Tailwind CSS frontend following Nielsen's 10 usability heuristics and WCAG accessibility practices.
 - **Verification & Review:**
-  - Every unit test suite was executed and verified in Jest (`npm run test:unit`) after each TDD cycle.
-  - Git history was maintained with small, logical commits and AI co-authorship trailers.
+  - Executed all backend unit tests (31/31), frontend tests (9/9), production build (`vite build`), and live end-to-end API checks against PostgreSQL.
+  - Maintained a step-by-step Git commit history with AI co-authorship trailers.
 - **Reflection:**
-  - Using AI alongside strict TDD accelerated boilerplate and test-case generation while keeping business rules (such as atomic seat decrements, past-event guards, and ownership checks) thoroughly verified.
+  - Combining AI assistance with strict TDD accelerated boilerplate and test-case creation while ensuring all business rules (atomic seat updates, past-event guards, ownership checks) were verified.
